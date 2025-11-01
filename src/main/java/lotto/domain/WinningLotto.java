@@ -10,4 +10,12 @@ public class WinningLotto {
         this.numbers = numbers;
         this.bonusNumber = bonusNumber;
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    public Integer getBonusNumber() {
+        return bonusNumber;
+    }
 }

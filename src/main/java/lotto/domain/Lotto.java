@@ -16,5 +16,31 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public Integer calculateRank(WinningLotto winningLotto) {
+        return LottoRank.matchRank(getNormalWinningCount(winningLotto), getBonusWinningCount(winningLotto));
+    }
+
+    private int getNormalWinningCount(WinningLotto winningLotto) {
+        int normalWinningCount = 0;
+
+        for (Integer number : numbers) {
+            if (winningLotto.getNumbers().contains(number)) {
+                normalWinningCount += 1;
+            }
+        }
+
+        return normalWinningCount;
+    }
+
+    private int getBonusWinningCount(WinningLotto winningLotto) {
+        int bonusWinningCount = 0;
+
+        for (Integer number : numbers) {
+            if (winningLotto.getBonusNumber().equals(number)) {
+                bonusWinningCount += 1;
+            }
+        }
+
+        return bonusWinningCount;
+    }
 }
