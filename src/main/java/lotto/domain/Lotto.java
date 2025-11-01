@@ -20,6 +20,10 @@ public class Lotto {
         return LottoRank.matchRank(getNormalWinningCount(winningLotto), getBonusWinningCount(winningLotto));
     }
 
+    public int calculateReturn(int rank) {
+        return LottoRank.getWinningMoney(rank);
+    }
+
     private int getNormalWinningCount(WinningLotto winningLotto) {
         int normalWinningCount = 0;
 

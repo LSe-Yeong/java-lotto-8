@@ -28,5 +28,14 @@ public enum LottoRank {
         }
         return FAIL.rank;
     }
+
+    public static Integer getWinningMoney(int rank) {
+        for (LottoRank lottoRank : LottoRank.values()) {
+            if (lottoRank.rank == rank) {
+                return lottoRank.winningMoney;
+            }
+        }
+        return 0;
+    }
 }
 
