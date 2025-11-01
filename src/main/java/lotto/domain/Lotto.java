@@ -47,4 +47,8 @@ public class Lotto {
 
         return bonusWinningCount;
     }
+
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
 }
