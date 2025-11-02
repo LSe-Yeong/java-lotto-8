@@ -37,5 +37,30 @@ public enum LottoRank {
         }
         return 0;
     }
+
+    public static LottoRank getLottoRankByRank(int rank) {
+        for (LottoRank lottoRank : LottoRank.values()) {
+            if (lottoRank.rank == rank) {
+                return lottoRank;
+            }
+        }
+        return null;
+    }
+
+    public int getRank() {
+        return rank;
+    }
+
+    public int getNormalWinningCount() {
+        return normalWinningCount;
+    }
+
+    public int getBonusWinningCount() {
+        return bonusWinningCount;
+    }
+
+    public int getWinningMoney() {
+        return winningMoney;
+    }
 }
 
