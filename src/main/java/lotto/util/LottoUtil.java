@@ -13,6 +13,6 @@ public class LottoUtil {
             sumOfReturn += lotto.calculateReturn(rank);
         }
 
-        return Math.round((sumOfReturn / lottos.size()) * 10) / 10.0;
+        return Math.round((sumOfReturn / lottos.size()) * 10) / 100.0;
     }
 }
