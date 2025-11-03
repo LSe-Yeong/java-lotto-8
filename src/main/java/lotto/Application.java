@@ -54,14 +54,14 @@ public class Application {
     }
 
     private static List<Integer> getWinningNumbersFromUser() {
-        String winningString;
+        String userInput;
 
         while (true) {
             try {
                 System.out.println("당첨 번호를 입력해 주세요.");
-                winningString = Console.readLine();
-                UserInputValidator.validateWinningString(winningString);
-                return changeStringToNumbers(winningString);
+                userInput = Console.readLine();
+                UserInputValidator.validateWinningString(userInput);
+                return changeStringToNumbers(userInput);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
