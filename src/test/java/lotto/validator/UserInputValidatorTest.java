@@ -16,21 +16,21 @@ class UserInputValidatorTest {
     @DisplayName("당첨 번호가 숫자 6개가 ,로 구분된 형태가 아니면 예외가 발생한다.")
     @Test
     void 당첨_번호_형식_예외_테스트() {
-        assertThatThrownBy(() -> UserInputValidator.validateWinningString("1,2,3,4:5,6"))
+        assertThatThrownBy(() -> UserInputValidator.validateWinningUserInput("1,2,3,4:5,6"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("당첨 번호가 1부터 45사이가 아닌 숫자가 포함되면 예외가 발생한다.")
     @Test
     void 당첨_번호_숫자_크기_예외_테스트() {
-        assertThatThrownBy(() -> UserInputValidator.validateWinningString("1,2,3,4,51,4"))
+        assertThatThrownBy(() -> UserInputValidator.validateWinningUserInput("1,2,3,4,51,4"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("당첨 번호에 중복된 숫자가 있을 경우 예외가 발생한다.")
     @Test
     void 당첨_번호_중복_예외_테스트() {
-        assertThatThrownBy(() -> UserInputValidator.validateWinningString("1,2,3,4,5,4"))
+        assertThatThrownBy(() -> UserInputValidator.validateWinningUserInput("1,2,3,4,5,4"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

@@ -15,12 +15,12 @@ public class UserInputValidator {
         }
     }
 
-    public static void validateWinningString(String winningString) {
+    public static void validateWinningUserInput(String userInput) {
         String regex = "^(\\d+,){5}\\d+$";
 
-        validateWithRegex(winningString, regex);
+        validateWithRegex(userInput, regex);
 
-        String[] splitWinningNumbers = winningString.split(",");
+        String[] splitWinningNumbers = userInput.split(",");
         validateNumberBetween(splitWinningNumbers);
         validateDuplication(splitWinningNumbers);
     }

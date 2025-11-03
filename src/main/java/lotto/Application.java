@@ -60,7 +60,7 @@ public class Application {
             try {
                 System.out.println("당첨 번호를 입력해 주세요.");
                 userInput = Console.readLine();
-                UserInputValidator.validateWinningString(userInput);
+                UserInputValidator.validateWinningUserInput(userInput);
                 return changeStringToNumbers(userInput);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
