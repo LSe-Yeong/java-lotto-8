@@ -6,6 +6,8 @@ import java.util.regex.Pattern;
 
 public class UserInputValidator {
     private static final String ERROR_PREFIX = "[ERROR] ";
+    private static final int STRAT_NUMBER = 1;
+    private static final int END_NUMBER = 45;
 
     public static void validatePurchaseMoney(int purchaseMoney) {
         if (purchaseMoney % 1000 != 0) {
@@ -31,8 +33,13 @@ public class UserInputValidator {
 
     private static void validateNumberBetween(String[] splitWinningNumbers) {
         for (String winningNumber : splitWinningNumbers) {
-            if (Integer.parseInt(winningNumber) < 1 || Integer.parseInt(winningNumber) > 45) {
-                throw new IllegalArgumentException(ERROR_PREFIX + "로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            if (Integer.parseInt(winningNumber) < STRAT_NUMBER || Integer.parseInt(winningNumber) > END_NUMBER) {
+                throw new IllegalArgumentException(ERROR_PREFIX
+                        + "로또 번호는 "
+                        + STRAT_NUMBER
+                        + "부터 "
+                        + END_NUMBER
+                        + " 사이의 숫자여야 합니다.");
             }
         }
     }
@@ -44,8 +51,13 @@ public class UserInputValidator {
     }
 
     public static void validateBonusWinningNumber(int bonusWinningNumber) {
-        if (bonusWinningNumber < 1 || bonusWinningNumber > 45) {
-            throw new IllegalArgumentException(ERROR_PREFIX + "보너스 숫자는 1부터 45 사이의 숫자여야 합니다.");
+        if (bonusWinningNumber < STRAT_NUMBER || bonusWinningNumber > END_NUMBER) {
+            throw new IllegalArgumentException(ERROR_PREFIX
+                    + "보너스 숫자는 "
+                    + STRAT_NUMBER
+                    + "부터 "
+                    + END_NUMBER
+                    + " 사이의 숫자여야 합니다.");
         }
     }
 }

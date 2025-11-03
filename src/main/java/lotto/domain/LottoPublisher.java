@@ -5,7 +5,14 @@ import java.util.List;
 
 public class LottoPublisher {
     public static Lotto publish() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6).stream().sorted().toList();
+        final int startNumber = 1;
+        final int endNumber = 45;
+        final int count = 6;
+
+        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(startNumber, endNumber, count)
+                .stream()
+                .sorted()
+                .toList();
         return new Lotto(numbers);
     }
 }
