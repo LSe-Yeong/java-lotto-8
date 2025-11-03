@@ -21,15 +21,15 @@
 
 ## 🔎 요구사항 점검
 
-- [ ] 기능을 구현하기 전 `기능 목록`을 작성하였는가?
-- [ ] 프로그램 실행의 시작점은 `Application`의`main()`인가?
-- [ ] 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의`readLine()`을 활용했는가?
-- [ ] 랜덤 값 추출은 `camp.nextstep.edu.missionutils.Randoms`의`pickNumberInRange()`를 활용했는가?
-- [ ] `build.gradle` 파일은 변경할 수 없으며, 제공된 라이브러리 이외의 `외부 라이브러리`는 사용하지 않았는가?
-- [ ] 프로그램 종료 시 `System.exit()`를 호출하지 않았는가?
-- [ ] [AngularJS Git Commit Message Conventions](https://gist.github.com/stephenparish/9941e89d80e2bc58a153)에 맞춰
+- [x] 기능을 구현하기 전 `기능 목록`을 작성하였는가?
+- [x] 프로그램 실행의 시작점은 `Application`의`main()`인가?
+- [x] 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의`readLine()`을 활용했는가?
+- [x] 랜덤 값 추출은 `camp.nextstep.edu.missionutils.Randoms`의`pickNumberInRange()`를 활용했는가?
+- [x] `build.gradle` 파일은 변경할 수 없으며, 제공된 라이브러리 이외의 `외부 라이브러리`는 사용하지 않았는가?
+- [x] 프로그램 종료 시 `System.exit()`를 호출하지 않았는가?
+- [x] [AngularJS Git Commit Message Conventions](https://gist.github.com/stephenparish/9941e89d80e2bc58a153)에 맞춰
   `Commit Message`를 작성하였는가?
-- [ ] [Java Style Guide](https://github.com/woowacourse/woowacourse-docs/tree/main/styleguide/java)에 맞춰 `자바 코드 컨벤션`을
+- [x] [Java Style Guide](https://github.com/woowacourse/woowacourse-docs/tree/main/styleguide/java)에 맞춰 `자바 코드 컨벤션`을
   지켰는가?
 - [ ] `JDK21`로 실행이 되는가?
 - [ ] 구현한 기능은 `테스트 코드`를 통과하는가?

@@ -37,7 +37,6 @@ public class Lotto {
                 normalWinningCount += 1;
             }
         }
-
         return normalWinningCount;
     }
 
@@ -49,7 +48,6 @@ public class Lotto {
                 bonusWinningCount += 1;
             }
         }
-
         return bonusWinningCount;
     }
 

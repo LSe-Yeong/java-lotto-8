@@ -6,7 +6,8 @@ import lotto.util.LottoUtil;
 public class LottoDisplay {
     public static void displayLottosNumbers(List<Lotto> lottos) {
         StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(lottos.size()) + "개를 구매했습니다.\n");
+
+        sb.append(lottos.size() + "개를 구매했습니다.\n");
 
         for (Lotto lotto : lottos) {
             sb.append("[");
@@ -16,7 +17,7 @@ public class LottoDisplay {
             sb.append("]\n");
         }
 
-        System.out.println(sb.toString());
+        System.out.println(sb);
     }
 
     private static String formatNumber(List<Integer> numbers, int idx) {
@@ -24,7 +25,7 @@ public class LottoDisplay {
             return String.valueOf(numbers.get(idx));
         }
 
-        return String.valueOf(numbers.get(idx)) + ", ";
+        return numbers.get(idx) + ", ";
     }
 
     public static void displayLottoStatistics(List<Lotto> lottos, WinningLotto winningLotto) {
@@ -50,11 +51,10 @@ public class LottoDisplay {
 
         sb.append("총 수익률은 " + LottoUtil.calculateRateOfReturn(lottos, winningLotto) + "%입니다.");
 
-        System.out.println(sb.toString());
+        System.out.println(sb);
     }
 
     private static String formatWinningMoney(int winningMoney) {
         return String.format("%,d", winningMoney);
     }
-
 }

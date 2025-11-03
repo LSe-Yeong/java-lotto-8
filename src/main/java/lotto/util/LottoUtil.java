@@ -11,7 +11,6 @@ public class LottoUtil {
         for (Lotto lotto : lottos) {
             sumOfReturn += lotto.calculateReturn(winningLotto);
         }
-
         return Math.round((sumOfReturn / lottos.size()) * 10) / 100.0;
     }
 }

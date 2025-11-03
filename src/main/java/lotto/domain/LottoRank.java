@@ -47,10 +47,6 @@ public enum LottoRank {
         return null;
     }
 
-    public int getRank() {
-        return rank;
-    }
-
     public int getNormalWinningCount() {
         return normalWinningCount;
     }

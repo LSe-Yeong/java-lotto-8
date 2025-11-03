@@ -32,11 +32,12 @@ public class Application {
         }
 
         List<Lotto> purchasedLottos = new ArrayList<>();
-
         int countOfLotto = purchaseMoney / 1000;
+
         for (int i = 0; i < countOfLotto; i++) {
             purchasedLottos.add(LottoPublisher.publish());
         }
+
         LottoDisplay.displayLottosNumbers(purchasedLottos);
 
         while (true) {
@@ -68,6 +69,5 @@ public class Application {
         }
 
         LottoDisplay.displayLottoStatistics(purchasedLottos, winningLotto);
-
     }
 }
