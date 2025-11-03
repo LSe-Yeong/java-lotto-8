@@ -54,6 +54,14 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 보너스_번호_예외_테스트() {
+        assertSimpleTest(() -> {
+            runException("5000", "1,2,3,4,5,6", "4k");
+            assertThat(output()).contains(ERROR_MESSAGE + " 보너스 번호는 숫자만 입력 가능합니다.");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
