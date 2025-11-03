@@ -3,9 +3,12 @@ package lotto.domain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
+
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoTest {
     @Test
@@ -21,5 +24,42 @@ class LottoTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    // TODO: 추가 기능 구현에 따른 테스트 코드 작성
+    @DisplayName("사용자가 구매한 로또의 순위를 구할 수 있다.")
+    @Test
+    void 사용자_구매_로또_순위_구하기_테스트() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    for (int i = 1; i <= 5; i++) {
+                        Lotto lotto = LottoPublisher.publish();
+                        WinningLotto winningLotto = new WinningLotto(List.of(1, 3, 4, 5, 8, 2), 6);
+
+                        Integer rank = lotto.calculateRank(winningLotto);
+
+                        assertThat(rank).isEqualTo(i);
+                    }
+                },
+                List.of(1, 3, 4, 5, 8, 2),
+                List.of(1, 3, 4, 5, 6, 2),
+                List.of(1, 3, 4, 5, 15, 2),
+                List.of(1, 3, 4, 17, 21, 2),
+                List.of(1, 3, 4, 26, 28, 32)
+        );
+    }
+
+    @DisplayName("특정 등수의 로또의 상금을 가져올 수 있다.")
+    @Test
+    void 특정_등수_로또_상금_가져오기_테스트() {
+        assertRandomUniqueNumbersInRangeTest(
+                () -> {
+                    List<Integer> winningMoney = List.of(2000000000, 30000000, 1500000, 50000, 5000);
+                    Lotto lotto = LottoPublisher.publish();
+
+                    for (int i = 1; i <= 5; i++) {
+                        int money = lotto.calculateReturn(i);
+                        assertThat(money).isEqualTo(winningMoney.get(i - 1));
+                    }
+                },
+                List.of(1, 3, 4, 5, 8, 2)
+        );
+    }
 }
