@@ -1,6 +1,7 @@
 package lotto.util;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,8 +10,6 @@ import lotto.domain.LottoPublisher;
 import lotto.domain.WinningLotto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class LottoUtilTest {
     @DisplayName("사용자가 구매한 로또의 수익률을 구할 수 있다.")
