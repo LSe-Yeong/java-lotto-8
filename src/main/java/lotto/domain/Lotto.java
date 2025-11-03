@@ -16,6 +16,7 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+
         if (numbers.size() != new HashSet<>(numbers).size()) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복되지 않아야 합니다.");
         }
@@ -25,8 +26,8 @@ public class Lotto {
         return LottoRank.matchRank(getNormalWinningCount(winningLotto), getBonusWinningCount(winningLotto));
     }
 
-    public int calculateReturn(int rank) {
-        return LottoRank.getWinningMoney(rank);
+    public int calculateReturn(WinningLotto winningLotto) {
+        return LottoRank.getWinningMoney(calculateRank(winningLotto));
     }
 
     private int getNormalWinningCount(WinningLotto winningLotto) {

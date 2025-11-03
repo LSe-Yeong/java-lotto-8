@@ -48,18 +48,23 @@ class LottoTest {
 
     @DisplayName("특정 등수의 로또의 상금을 가져올 수 있다.")
     @Test
-    void 특정_등수_로또_상금_가져오기_테스트() {
+    void 사용자_구매_로또_상금_가져오기_테스트() {
         assertRandomUniqueNumbersInRangeTest(
                 () -> {
                     List<Integer> winningMoney = List.of(2000000000, 30000000, 1500000, 50000, 5000);
-                    Lotto lotto = LottoPublisher.publish();
+                    WinningLotto winningLotto = new WinningLotto(List.of(1, 3, 4, 5, 8, 2), 6);
 
                     for (int i = 1; i <= 5; i++) {
-                        int money = lotto.calculateReturn(i);
+                        Lotto lotto = LottoPublisher.publish();
+                        int money = lotto.calculateReturn(winningLotto);
                         assertThat(money).isEqualTo(winningMoney.get(i - 1));
                     }
                 },
-                List.of(1, 3, 4, 5, 8, 2)
+                List.of(1, 3, 4, 5, 8, 2),
+                List.of(1, 3, 4, 5, 6, 2),
+                List.of(1, 3, 4, 5, 15, 2),
+                List.of(1, 3, 4, 17, 21, 2),
+                List.of(1, 3, 4, 26, 28, 32)
         );
     }
 }

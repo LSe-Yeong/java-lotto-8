@@ -9,8 +9,7 @@ public class LottoUtil {
         int sumOfReturn = 0;
 
         for (Lotto lotto : lottos) {
-            int rank = lotto.calculateRank(winningLotto);
-            sumOfReturn += lotto.calculateReturn(rank);
+            sumOfReturn += lotto.calculateReturn(winningLotto);
         }
 
         return Math.round((sumOfReturn / lottos.size()) * 10) / 100.0;
